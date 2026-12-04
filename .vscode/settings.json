@@ -1,0 +1,5 @@
+{
+  "github.copilot.chat.commitMessageGeneration.instructions": [
+    { "file": ".agents/skills/committing-with-commitlint/SKILL.md" }
+  ]
+}

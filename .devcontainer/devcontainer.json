@@ -1,0 +1,5 @@
+{
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "node",
+  "forwardPorts": [4321]
+}
