@@ -15,7 +15,8 @@
         "oxc.oxc-vscode",
         "Gruntfuggly.todo-tree",
         "ChakrounAnas.turbo-console-log",
-        "redhat.vscode-yaml"
+        "redhat.vscode-yaml",
+        "stylelint.vscode-stylelint"
       ]
     }
   }
