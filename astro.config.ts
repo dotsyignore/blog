@@ -1,6 +1,6 @@
 import node from "@astrojs/node";
 import react from "@astrojs/react";
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 import emdash, { local } from "emdash/astro";
 import { sqlite } from "emdash/db";
 
@@ -9,6 +9,15 @@ export default defineConfig({
   adapter: node({
     mode: "standalone",
   }),
+  fonts: [
+    {
+      provider: fontProviders.google(),
+      name: "Zen Kaku Gothic New",
+      cssVariable: "--font-zen-kaku-gothic-new",
+      weights: ["400", "700"],
+      fallbacks: ["system-ui", "sans-serif"],
+    },
+  ],
   image: {
     layout: "constrained",
     responsiveStyles: true,
