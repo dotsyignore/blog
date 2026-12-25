@@ -2,6 +2,8 @@
 import { getEmDashCollection, getSiteSettings } from "emdash";
 import { Image } from "emdash/ui";
 
+import PostDate from "@/components/PostDate.astro";
+
 import Base from "../layouts/Base.astro";
 import { resolveStarterSiteIdentity } from "../utils/site-identity";
 
@@ -16,36 +18,39 @@ if (Astro.cache?.enabled) {
 ---
 
 <Base title={siteTitle} description={siteTagline}>
-  <h1>Recent Posts</h1>
-
+  <h1 class="page-heading">最近の記事</h1>
   {posts.length === 0 ? (
-    <p>
-      No posts yet. <a href="/_emdash/admin/content/posts/new">Create one</a>.
-    </p>
+    <p>記事はまだありません。</p>
   ) : (
     <ul>
       {posts.map((post) => (
         <li>
-          <a href={`/posts/${post.id}`}>
+          <article>
             {post.data.featured_image && (
               <div {...post.edit.featured_image}>
                 <Image image={post.data.featured_image} />
               </div>
             )}
-            <h2 {...post.edit.title}>{post.data.title}</h2>
-          </a>
-          {post.data.excerpt && <p {...post.edit.excerpt}>{post.data.excerpt}</p>}
-          {post.data.publishedAt && (
-            <time datetime={post.data.publishedAt.toISOString()}>
-              {post.data.publishedAt.toLocaleDateString("en-US", {
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-              })}
-            </time>
-          )}
+            <h2>
+              <a href={`/posts/${post.id}`} {...post.edit.title} class="article-link">
+                {post.data.title}
+              </a>
+            </h2>
+            {post.data.publishedAt && <PostDate date={post.data.publishedAt} />}
+            {post.data.excerpt && <p {...post.edit.excerpt}>{post.data.excerpt}</p>}
+          </article>
         </li>
       ))}
     </ul>
   )}
 </Base>
+
+<style>
+  .page-heading {
+    margin-block-end: var(--space-md);
+  }
+
+  .article-link {
+    font-size: var(--text-sm);
+  }
+</style>
