@@ -11,11 +11,10 @@ export default defineConfig({
   }),
   fonts: [
     {
+      name: "Mochiy Pop P One",
+      cssVariable: "--font-mochiy-pop-p-one",
       provider: fontProviders.google(),
-      name: "Zen Kaku Gothic New",
-      cssVariable: "--font-zen-kaku-gothic-new",
-      weights: ["400", "700"],
-      fallbacks: ["system-ui", "sans-serif"],
+      styles: ["normal"],
     },
   ],
   image: {

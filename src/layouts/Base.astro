@@ -52,47 +52,78 @@ const pageCtx = createPublicPageContext({
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="ja">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{fullTitle}</title>
     <EmDashHead page={pageCtx} />
-    <Font cssVariable="--font-zen-kaku-gothic-new" />
+    <Font cssVariable="--font-mochiy-pop-p-one" />
   </head>
   <body>
     <EmDashBodyStart page={pageCtx} />
-
-    <header>
-      <nav>
-        <a href="/">
-          {siteLogo ? (
-            <img
-              src={siteLogo.url}
-              alt={siteLogo.alt || siteTitle}
-              style="display:block;width:auto;height:48px;margin:-8px 0;"
-            />
-          ) : (
-            siteTitle
-          )}
+    <div class="base-container">
+      <header class="site-header">
+        <a href="/" class="site-logo">
+          {siteLogo ? <img src={siteLogo.url} alt={siteLogo.alt || siteTitle} /> : siteTitle}
         </a>
-        {menu?.items.map((item) => (
-          <a
-            href={item.url}
-            target={item.target}
-            rel={item.target === "_blank" ? "noopener noreferrer" : undefined}
-          >
-            {item.label}
-          </a>
-        ))}
-        <LiveSearch placeholder="Search..." collections={["posts", "pages"]} />
-      </nav>
-    </header>
-
-    <main>
-      <slot />
-    </main>
-
+        <nav>
+          {menu?.items.map((item) => (
+            <a
+              href={item.url}
+              target={item.target}
+              rel={item.target === "_blank" ? "noopener noreferrer" : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+          <LiveSearch placeholder="Search..." collections={["posts", "pages"]} />
+        </nav>
+      </header>
+      <main>
+        <slot />
+      </main>
+    </div>
     <EmDashBodyEnd page={pageCtx} />
   </body>
 </html>
+
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    padding: var(--space-md) var(--space-sm) var(--space-lg);
+    margin: 0;
+  }
+
+  .base-container {
+    width: 100%;
+    max-width: 800px;
+  }
+
+  .site-header {
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--space-md);
+    align-items: center;
+    justify-content: center;
+  }
+
+  .site-logo {
+    font-family: var(--font-mochiy-pop-p-one);
+    font-size: var(--text-2xl);
+    line-height: var(--line-height-tight);
+    color: transparent;
+    text-decoration: none;
+    background-image: linear-gradient(
+      to right,
+      light-dark(#d00000, #ff8080),
+      light-dark(#a85000, #ffb84d),
+      light-dark(#007000, #6d6),
+      light-dark(#00c, #9af),
+      light-dark(#800080, #e9f)
+    );
+    background-clip: text;
+    filter: drop-shadow(3px 3px 0 light-dark(#c0c0c0, #555));
+  }
+</style>
