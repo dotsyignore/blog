@@ -1,3 +1,63 @@
+:root {
+  color-scheme: light dark;
+
+  --text-2xl: 2.25rem;
+  --text-xl: 1.75rem;
+  --text-lg: 1.375rem;
+  --text-md: 1.125rem;
+  --text-sm: 1rem;
+  --text-xs: 0.875rem;
+  --line-height-base: 1.7;
+  --line-height-tight: 1.4;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 32px;
+  --color-background: light-dark(#d6ecff, #002);
+  --color-text: light-dark(#000, #eee);
+  --color-link: light-dark(#00e, #9af);
+  --color-visited: light-dark(#551a8b, #d0adf0);
+  --color-surface: light-dark(#e6e6fa, #2a2a55);
+  --color-code-background: light-dark(#eee, #2a2a2a);
+  --color-border: #808080;
+}
+
 body {
-  font-family: var(--font-zen-kaku-gothic-new);
+  font-family: sans-serif;
+  font-size: var(--text-sm);
+  line-height: var(--line-height-base);
+  color: var(--color-text);
+  background-color: var(--color-background);
+  background-image: url("@/assets/clouds.svg");
+
+  @media (prefers-color-scheme: dark) {
+    background-image: url("@/assets/stars.svg");
+  }
+}
+
+h1 {
+  font-size: var(--text-xl);
+  line-height: var(--line-height-tight);
+}
+
+h2 {
+  font-size: var(--text-lg);
+  line-height: var(--line-height-tight);
+}
+
+h3 {
+  font-size: var(--text-md);
+  line-height: var(--line-height-tight);
+}
+
+h4 {
+  font-size: var(--text-sm);
+  line-height: var(--line-height-base);
+}
+
+a:link {
+  color: var(--color-link);
+}
+
+a:visited {
+  color: var(--color-visited);
 }
