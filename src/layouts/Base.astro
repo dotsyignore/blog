@@ -3,7 +3,6 @@ import { Font } from "astro:assets";
 import { getMenuWithCacheHint, getSiteSettingsWithCacheHint } from "emdash";
 import { createPublicPageContext } from "emdash/page";
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
-import LiveSearch from "emdash/ui/search";
 
 import "../styles/reset.css";
 import "../styles/base.css";
@@ -67,17 +66,20 @@ const pageCtx = createPublicPageContext({
         <a href="/" class="site-logo">
           {siteLogo ? <img src={siteLogo.url} alt={siteLogo.alt || siteTitle} /> : siteTitle}
         </a>
-        <nav>
-          {menu?.items.map((item) => (
-            <a
-              href={item.url}
-              target={item.target}
-              rel={item.target === "_blank" ? "noopener noreferrer" : undefined}
-            >
-              {item.label}
-            </a>
-          ))}
-          <LiveSearch placeholder="Search..." collections={["posts", "pages"]} />
+        <nav class="site-navigation">
+          <ul class="list">
+            {menu?.items.map((item) => (
+              <li class="item">
+                <a
+                  href={item.url}
+                  target={item.target}
+                  rel={item.target === "_blank" ? "noopener noreferrer" : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </nav>
       </header>
       <main>
@@ -125,5 +127,38 @@ const pageCtx = createPublicPageContext({
     );
     background-clip: text;
     filter: drop-shadow(3px 3px 0 light-dark(#c0c0c0, #555));
+  }
+
+  .site-navigation {
+    align-self: stretch;
+    padding: var(--space-sm);
+    background-color: var(--color-surface);
+
+    > .list {
+      display: flex;
+      column-gap: var(--space-sm);
+      align-items: center;
+      justify-content: center;
+      padding-inline-start: unset;
+      margin-block: unset;
+      list-style: none;
+
+      &::before {
+        content: "[" / "";
+      }
+
+      &::after {
+        content: "]" / "";
+      }
+
+      > .item {
+        display: flex;
+        column-gap: inherit;
+
+        &:not(:last-child)::after {
+          content: "|" / "";
+        }
+      }
+    }
   }
 </style>
