@@ -48,6 +48,8 @@ const pageCtx = createPublicPageContext({
   content,
   siteName: siteTitle,
 });
+
+const currentYear = Temporal.Now.zonedDateTimeISO("Asia/Tokyo").year;
 ---
 
 <!doctype html>
@@ -82,9 +84,16 @@ const pageCtx = createPublicPageContext({
           </ul>
         </nav>
       </header>
+      <hr class="horizontal-rule" />
       <main>
         <slot />
       </main>
+      <hr class="horizontal-rule" />
+      <footer class="site-footer">
+        <small class="copyright">
+          &copy; {currentYear} {siteTitle}
+        </small>
+      </footer>
     </div>
     <EmDashBodyEnd page={pageCtx} />
   </body>
@@ -159,6 +168,19 @@ const pageCtx = createPublicPageContext({
           content: "|" / "";
         }
       }
+    }
+  }
+
+  .horizontal-rule {
+    margin-block: var(--space-md);
+  }
+
+  .site-footer {
+    display: grid;
+    place-content: center;
+
+    > .copyright {
+      font-size: var(--text-xs);
     }
   }
 </style>
