@@ -28,7 +28,18 @@ const { posts } = Astro.props;
               {post.data.title}
             </a>
           </h2>
-          {post.data.publishedAt && <PostDate date={post.data.publishedAt} />}
+          <div class="post-meta">
+            {post.data.publishedAt && <PostDate date={post.data.publishedAt} />}
+            {post.data.terms?.category !== undefined && (
+              <ul class="category-list" role="list" aria-label="カテゴリー">
+                {post.data.terms.category.map((category) => (
+                  <li class="category">
+                    <a href={`/category/${category.slug}`}>{category.label}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
           {post.data.excerpt && <p {...post.edit.excerpt}>{post.data.excerpt}</p>}
         </article>
       </li>
@@ -45,5 +56,30 @@ const { posts } = Astro.props;
 
   .article-link {
     font-size: var(--text-sm);
+  }
+
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-sm);
+    align-items: center;
+  }
+
+  .category-list {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-sm);
+    padding-inline-start: unset;
+    font-size: var(--text-xs);
+
+    > .category {
+      &::before {
+        content: "[" / "";
+      }
+
+      &::after {
+        content: "]" / "";
+      }
+    }
   }
 </style>
