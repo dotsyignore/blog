@@ -2,8 +2,9 @@
 import { getEmDashEntry, getSeoMeta, decodeSlug, getSiteSettings } from "emdash";
 import { Image, PortableText, WidgetArea } from "emdash/ui";
 
-import Base from "../../layouts/Base.astro";
-import { resolveStarterSiteIdentity } from "../../utils/site-identity";
+import PostMeta from "@/components/PostMeta.astro";
+import Base from "@/layouts/Base.astro";
+import { resolveStarterSiteIdentity } from "@/utils/site-identity";
 
 const slug = decodeSlug(Astro.params.slug);
 
@@ -33,7 +34,6 @@ const seo = getSeoMeta(post, {
 
 // Taxonomy terms are already hydrated onto the entry by getEmDashEntry.
 const tags = post.data.terms?.tag ?? [];
-const categories = post.data.terms?.category ?? [];
 ---
 
 <Base
@@ -50,29 +50,11 @@ const categories = post.data.terms?.category ?? [];
         <Image image={post.data.featured_image} />
       </div>
     )}
-
-    <h1 {...post.edit.title}>{post.data.title}</h1>
-
-    {post.data.publishedAt && (
-      <time datetime={post.data.publishedAt.toISOString()}>
-        {post.data.publishedAt.toLocaleDateString("en-US", {
-          year: "numeric",
-          month: "long",
-          day: "numeric",
-        })}
-      </time>
-    )}
-
-    {categories.length > 0 && (
-      <div>
-        {categories.map((c) => (
-          <a href={`/category/${c.slug}`}>{c.label}</a>
-        ))}
-      </div>
-    )}
-
+    <h1 {...post.edit.title} class="post-title">
+      {post.data.title}
+    </h1>
+    <PostMeta post={post} />
     <PortableText value={post.data.content} />
-
     {tags.length > 0 && (
       <div>
         {tags.map((t) => (
@@ -81,8 +63,13 @@ const categories = post.data.terms?.category ?? [];
       </div>
     )}
   </article>
-
   <aside>
     <WidgetArea name="sidebar" />
   </aside>
 </Base>
+
+<style>
+  .post-title {
+    margin-block-end: var(--space-sm);
+  }
+</style>

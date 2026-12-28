@@ -1,0 +1,67 @@
+---
+import { getSiteSetting } from "emdash";
+import type { ContentEntry, InferCollectionData } from "emdash";
+
+interface Props {
+  post: ContentEntry<InferCollectionData<"posts">>;
+}
+
+const {
+  post: {
+    data: { publishedAt, terms },
+  },
+} = Astro.props;
+const categories = terms?.category ?? [];
+const timezone = (await getSiteSetting("timezone")) ?? "Asia/Tokyo";
+---
+
+<div class="post-meta">
+  {publishedAt && (
+    <time datetime={publishedAt.toISOString()} class="post-date">
+      {new Intl.DateTimeFormat("ja-JP", {
+        dateStyle: "long",
+        timeZone: timezone,
+      }).format(publishedAt)}
+    </time>
+  )}
+  {categories.length > 0 && (
+    <ul class="category-list" role="list" aria-label="カテゴリー">
+      {categories.map((category) => (
+        <li class="category">
+          <a href={`/category/${category.slug}`}>{category.label}</a>
+        </li>
+      ))}
+    </ul>
+  )}
+</div>
+
+<style>
+  .post-date {
+    font-size: var(--text-xs);
+  }
+
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-sm);
+    align-items: center;
+  }
+
+  .category-list {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-sm);
+    padding-inline-start: unset;
+    font-size: var(--text-xs);
+
+    > .category {
+      &::before {
+        content: "[" / "";
+      }
+
+      &::after {
+        content: "]" / "";
+      }
+    }
+  }
+</style>
