@@ -4,32 +4,82 @@ import { getEmDashCollection } from "emdash";
 import PostList from "@/components/PostList.astro";
 import Base from "@/layouts/Base.astro";
 
-const cursor = Astro.url.searchParams.get("cursor") || undefined;
+const PER_PAGE = 10;
+const parsedPage = Number(Astro.url.searchParams.get("page") ?? "1");
+
+if (!Number.isInteger(parsedPage) || parsedPage < 1) {
+  return Astro.rewrite("/404");
+}
+
 const {
   entries: posts,
   cacheHint,
-  nextCursor,
+  hasMore,
+  error,
 } = await getEmDashCollection("posts", {
   orderBy: { published_at: "desc" },
-  limit: 20,
-  cursor,
+  limit: PER_PAGE,
+  offset: (parsedPage - 1) * PER_PAGE,
 });
+
+// ページネーションがOOBしてしまわないよう防ぐ（ただし1ページ目は空の場合があり得るので除外）
+if (parsedPage > 1 && !posts.length) {
+  return Astro.rewrite("/404");
+}
+
 if (Astro.cache?.enabled) {
   Astro.cache.set(cacheHint);
+}
+
+if (error) {
+  throw error;
 }
 ---
 
 <Base title="記事一覧">
-  <h1 class="page-heading">記事一覧</h1>
-  <PostList posts={posts} />
-  <nav aria-label="Pagination">
-    {cursor && <a href="/posts">First page</a>}
-    {nextCursor && <a href={`/posts?cursor=${encodeURIComponent(nextCursor)}`}>Next page</a>}
-  </nav>
+  <div class="page-container">
+    <h1>記事一覧</h1>
+    <PostList posts={posts} />
+    <nav aria-label="ページ" class="page-navigation">
+      {parsedPage > 1 && (
+        <a href={`/posts?page=${parsedPage - 1}`} class="previous-page">
+          前のページ
+        </a>
+      )}
+      {hasMore && (
+        <a href={`/posts?page=${parsedPage + 1}`} class="next-page">
+          次のページ
+        </a>
+      )}
+    </nav>
+  </div>
 </Base>
 
 <style>
-  .page-heading {
-    margin-block-end: var(--space-md);
+  .page-container {
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--space-md);
+  }
+
+  .page-navigation {
+    display: flex;
+  }
+
+  .previous-page,
+  .next-page {
+    padding-block: var(--space-sm);
+  }
+
+  .previous-page::before {
+    content: "<<" / "";
+  }
+
+  .next-page {
+    margin-inline-start: auto;
+
+    &::after {
+      content: ">>" / "";
+    }
   }
 </style>

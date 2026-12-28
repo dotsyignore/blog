@@ -5,11 +5,13 @@ import PostList from "@/components/PostList.astro";
 import Base from "@/layouts/Base.astro";
 import { resolveStarterSiteIdentity } from "@/utils/site-identity";
 
+const PER_PAGE = 5;
 const { entries: posts, cacheHint } = await getEmDashCollection("posts", {
   orderBy: { published_at: "desc" },
-  limit: 10,
+  limit: PER_PAGE,
 });
 const { siteTitle, siteTagline } = resolveStarterSiteIdentity(await getSiteSettings());
+
 if (Astro.cache?.enabled) {
   Astro.cache.set(cacheHint);
 }
