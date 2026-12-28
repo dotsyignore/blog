@@ -17,28 +17,16 @@ const {
 if (Astro.cache?.enabled) {
   Astro.cache.set(cacheHint);
 }
-
-// Single batched query for tags across every post, instead of calling
-// getEntryTerms() per post (which would be N round-trips).
-const tagsByEntry = await getTermsForEntries(
-  "posts",
-  posts.map((p) => p.data.id),
-  "tag",
-);
-const postsWithTags = posts.map((post) => ({
-  post,
-  tags: tagsByEntry.get(post.data.id) ?? [],
-}));
 ---
 
 <Base title="All Posts">
   <h1>Posts</h1>
 
-  {postsWithTags.length === 0 ? (
+  {posts.length === 0 ? (
     <p>No posts yet.</p>
   ) : (
     <ul>
-      {postsWithTags.map(({ post, tags }) => (
+      {posts.map((post) => (
         <li>
           <a href={`/posts/${post.id}`}>
             {post.data.featured_image && (
@@ -49,9 +37,9 @@ const postsWithTags = posts.map((post) => ({
             <h2 {...post.edit.title}>{post.data.title}</h2>
           </a>
           {post.data.excerpt && <p {...post.edit.excerpt}>{post.data.excerpt}</p>}
-          {tags.length > 0 && (
+          {post.data.terms?.tag && (
             <div>
-              {tags.map((t) => (
+              {post.data.terms.tag.map((t) => (
                 <a href={`/tag/${t.slug}`}>{t.label}</a>
               ))}
             </div>
