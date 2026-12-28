@@ -1,9 +1,25 @@
 ---
-import Base from "../layouts/Base.astro";
+import Base from "@/layouts/Base.astro";
 ---
 
-<Base title="Not Found">
-  <h1>Page not found</h1>
-  <p>The page you're looking for doesn't exist.</p>
-  <a href="/">Go home</a>
+<Base title="ページが見つかりません">
+  <div class="page-container">
+    <h1>ページが見つかりません</h1>
+    <p>URLが間違っているか、ページが消えた可能性があります。</p>
+    <a href="/" class="top-link">
+      トップページへ
+    </a>
+  </div>
 </Base>
+
+<style>
+  .page-container {
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--space-md);
+  }
+
+  .top-link {
+    padding-block: var(--space-sm);
+  }
+</style>
