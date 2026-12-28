@@ -22,6 +22,10 @@ const {
   offset: (parsedPage - 1) * PER_PAGE,
 });
 
+if (error) {
+  throw error;
+}
+
 // ページネーションがOOBしてしまわないよう防ぐ（ただし1ページ目は空の場合があり得るので除外）
 if (parsedPage > 1 && !posts.length) {
   return Astro.rewrite("/404");
@@ -29,10 +33,6 @@ if (parsedPage > 1 && !posts.length) {
 
 if (Astro.cache?.enabled) {
   Astro.cache.set(cacheHint);
-}
-
-if (error) {
-  throw error;
 }
 ---
 
