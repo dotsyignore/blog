@@ -1,0 +1,49 @@
+---
+import type { ContentEntry, InferCollectionData } from "emdash";
+import { Image } from "emdash/ui";
+
+import PostDate from "./PostDate.astro";
+
+interface Props {
+  posts: Array<ContentEntry<InferCollectionData<"posts">>>;
+}
+
+const { posts } = Astro.props;
+---
+
+{posts.length === 0 ? (
+  <p>記事はまだありません。</p>
+) : (
+  <ul class="post-list">
+    {posts.map((post) => (
+      <li>
+        <article>
+          {post.data.featured_image && (
+            <div {...post.edit.featured_image}>
+              <Image image={post.data.featured_image} />
+            </div>
+          )}
+          <h2>
+            <a href={`/posts/${post.id}`} {...post.edit.title} class="article-link">
+              {post.data.title}
+            </a>
+          </h2>
+          {post.data.publishedAt && <PostDate date={post.data.publishedAt} />}
+          {post.data.excerpt && <p {...post.edit.excerpt}>{post.data.excerpt}</p>}
+        </article>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .post-list {
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--space-md);
+  }
+
+  .article-link {
+    font-size: var(--text-sm);
+  }
+</style>
